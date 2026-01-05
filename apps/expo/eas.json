@@ -12,6 +12,9 @@
       }
     },
     "development": {
+      "ios": {
+        "simulator": true
+      },
       "extends": "base",
       "developmentClient": true,
       "distribution": "internal"

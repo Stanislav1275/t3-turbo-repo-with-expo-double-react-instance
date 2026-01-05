@@ -25,11 +25,16 @@ catalog:
   vite: 7.1.12
 
 catalogs:
-  react19:
+  react19-expo:
     "@types/react": ~19.1.0
     "@types/react-dom": ~19.1.0
     react: 19.1.4
     react-dom: 19.1.4
+  react19-next:
+    "@types/react": ~19.2.0
+    "@types/react-dom": ~19.2.0
+    react: 19.2.3
+    react-dom: 19.2.3
 
 linkWorkspacePackages: true
 

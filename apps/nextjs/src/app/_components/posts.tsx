@@ -1,31 +1,27 @@
 "use client";
 
 import { useForm } from "@tanstack/react-form";
-import {
-  useMutation,
-  useQueryClient,
-  useSuspenseQuery,
-} from "@tanstack/react-query";
+import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
+
+
 
 import type { RouterOutputs } from "@acme/api";
 import { CreatePostSchema } from "@acme/db/schema";
 import { cn } from "@acme/ui";
 import { Button } from "@acme/ui/button";
-import {
-  Field,
-  FieldContent,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-} from "@acme/ui/field";
+import { Field, FieldContent, FieldError, FieldGroup, FieldLabel } from "@acme/ui/field";
 import { Input } from "@acme/ui/input";
 import { toast } from "@acme/ui/toast";
 
+
+
 import { useTRPC } from "~/trpc/react";
+import { useOpen } from "@acme/core";
+
 
 export function CreatePostForm() {
   const trpc = useTRPC();
-
+  const [open, toggle] = useOpen()
   const queryClient = useQueryClient();
   const createPost = useMutation(
     trpc.post.create.mutationOptions({
@@ -63,6 +59,7 @@ export function CreatePostForm() {
       }}
     >
       <FieldGroup>
+        <button type='button' onClick={toggle}>{open ? "open" : "close"}</button>
         <form.Field
           name="title"
           children={(field) => {

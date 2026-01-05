@@ -5,17 +5,24 @@ import { Link, Stack } from "expo-router";
 import { LegendList } from "@legendapp/list";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
+
+
+import { useOpen } from "@acme/core";
+
+
+
 import type { RouterOutputs } from "~/utils/api";
 import { trpc } from "~/utils/api";
 import { authClient } from "~/utils/auth";
+
 
 function PostCard(props: {
   post: RouterOutputs["post"]["all"][number];
   onDelete: () => void;
 }) {
   return (
-    <View className="bg-muted flex flex-row rounded-lg p-4">
-      <View className="grow">
+    <View className="bg-red-500 flex flex-row rounded-lg p-4">
+      <View className="grow bg-amber-400">
         <Link
           asChild
           href={{
@@ -125,6 +132,7 @@ function MobileAuth() {
 
 export default function Index() {
   const queryClient = useQueryClient();
+  const [open, toggle] = useOpen();
 
   const postQuery = useQuery(trpc.post.all.queryOptions());
 
@@ -136,10 +144,10 @@ export default function Index() {
   );
 
   return (
-    <SafeAreaView className="bg-background">
+    <SafeAreaView>
       {/* Changes page title visible on the header */}
       <Stack.Screen options={{ title: "Home Page" }} />
-      <View className="bg-background h-full w-full p-4">
+      <View className="h-full w-full p-4">
         <Text className="text-foreground pb-2 text-center text-5xl font-bold">
           Create <Text className="text-primary">T3</Text> Turbo
         </Text>
@@ -147,9 +155,11 @@ export default function Index() {
         <MobileAuth />
 
         <View className="py-2">
-          <Text className="text-primary font-semibold italic">
-            Press on a post
+          <Text onPress={toggle} className="font-semibold italic">
+            {open ? "open" : "close"}
           </Text>
+
+          <Text className="font-semibold italic">Press on a post</Text>
         </View>
 
         <LegendList

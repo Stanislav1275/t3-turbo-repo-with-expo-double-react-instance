@@ -1,9 +1,13 @@
 import type { ConfigContext, ExpoConfig } from "expo/config";
 
+
+
+
+
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
-  name: "expo",
-  slug: "expo",
+  name: "test",
+  slug: "test",
   scheme: "expo",
   version: "0.1.0",
   orientation: "portrait",
@@ -30,11 +34,11 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     },
     edgeToEdgeEnabled: true,
   },
-  // extra: {
-  //   eas: {
-  //     projectId: "your-eas-project-id",
-  //   },
-  // },
+  extra: {
+    eas: {
+      projectId: "746e2718-2fc2-4e16-b10f-3c763755fa5a",
+    },
+  },
   experiments: {
     tsconfigPaths: true,
     typedRoutes: true,
